@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy &amp; Data Handling — RAPHEX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23150C07'/%3E%3Crect x='2' y='2' width='60' height='60' rx='8' fill='none' stroke='%23D4A879' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='38' fill='%23F2D1A8'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link" aria-label="Back to RAPHEX Home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span class="brand-wordmark">RAPHEX</span>
+      </a>
+      <a href="index.html#enquiry" class="btn btn--secondary btn--sm">Back to Enquiry</a>
+    </div>
+  </header>
+
+  <main class="section" style="border-top: 0;">
+    <div class="container" style="max-width: 760px;">
+      <div class="form-panel">
+        <p class="eyebrow">Privacy &amp; Data Handling</p>
+        <h1 class="section-title">How RAPHEX Handles Student Enquiries</h1>
+
+        <div style="display: grid; gap: var(--space-4);">
+          <div>
+            <h2 class="cell-title">1. Information Collected</h2>
+            <p class="card-body" style="margin-bottom: 0;">
+              We collect only the academic and contact details you voluntarily submit in the
+              enquiry form: full name, at least one contact method (email or mobile number),
+              college/university, degree, academic discipline, branch/department, academic year,
+              selected free service, project domain, and optional idea notes.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="cell-title">2. Purpose of Use</h2>
+            <p class="card-body" style="margin-bottom: 0;">
+              Your information is used solely to review your mentorship request, match you with
+              relevant guidance, and coordinate online or scheduled college-visit sessions. RAPHEX
+              does not sell, rent, or share student contact details with third-party marketers.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="cell-title">3. Storage &amp; Deletion Requests</h2>
+            <p class="card-body" style="margin-bottom: 0;">
+              Enquiry records are stored in a restricted RAPHEX Google Sheet for mentorship
+              tracking. You may request an update or deletion of your enquiry record at any time
+              by contacting the RAPHEX team via the official contact email.
+            </p>
+          </div>
+
+          <div id="privacy-contact-row" class="form-hint" style="margin-top: 0;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.RAPHEX_CONFIG || {};
+      const row = document.getElementById("privacy-contact-row");
+      if (cfg.contactEmail) {
+        const a = document.createElement("a");
+        a.href = "mailto:" + cfg.contactEmail;
+        a.textContent = "Data enquiries: " + cfg.contactEmail;
+        row.appendChild(a);
+      } else {
+        row.textContent = "Official contact email will be published here at launch.";
+      }
+    })();
+  </script>
+</body>
+</html>

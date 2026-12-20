@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAPHEX — From Idea to Innovation | Free Student Project &amp; Research Mentorship</title>
+  <meta
+    name="description"
+    content="RAPHEX helps college and university students across all academic disciplines transform ideas into practical projects, research papers, and innovations — 100% free at launch."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23150C07'/%3E%3Crect x='2' y='2' width='60' height='60' rx='8' fill='none' stroke='%23D4A879' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='38' fill='%23F2D1A8'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="sr-only" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-link" aria-label="RAPHEX Home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span class="brand-wordmark">RAPHEX</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Explore Projects</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#mentorship">Mentorship</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#enquiry" class="btn btn--primary btn--sm">Free Enquiry</a>
+        <button
+          id="nav-toggle"
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <ul>
+      <li><a href="#about">About RAPHEX</a></li>
+      <li><a href="#services">Our Services (Free)</a></li>
+      <li><a href="#projects">Explore Projects</a></li>
+      <li><a href="#roadmap">Project Roadmap</a></li>
+      <li><a href="#research">Research Guidance</a></li>
+      <li><a href="#mentorship">Hybrid Mentorship</a></li>
+      <li><a href="#enquiry">Student Enquiry</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content">
+    <!-- 1. Hero Section — Untouched Original Poster Showcase -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <figure class="poster-frame">
+            <img
+              src="assets/raphex-poster.jpg"
+              width="832"
+              height="2000"
+              alt="RAPHEX official promotional poster — Technology, Innovation, Mentorship: Build Beyond Limits"
+              fetchpriority="high"
+            >
+          </figure>
+          <div class="poster-zoom-btn">
+            <button id="open-poster-modal" type="button" class="btn btn--secondary btn--sm">
+              View Full Poster
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-content">
+          <p class="eyebrow">Student Project, Research &amp; Innovation Mentorship</p>
+          <div class="free-badge">100% Free at Launch &bull; No Registration or Mentorship Fees</div>
+
+          <h1 class="hero-tagline">
+            FROM IDEA TO <span>INNOVATION.</span>
+          </h1>
+
+          <p class="hero-summary">
+            RAPHEX is a student-focused innovation mentorship organization helping pre-final and
+            final-year college and university students across <strong>all academic disciplines</strong>
+            transform academic ideas into practical projects, credible research, and real-world prototypes.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#enquiry" class="btn btn--primary">Submit Project Enquiry</a>
+            <a href="#services" class="btn btn--secondary">Explore Free Services</a>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="hero-highlight-item">
+              <span class="hero-highlight-label">Academic Scope</span>
+              <span class="hero-highlight-value">Engineering, Arts &amp; Science, Management, Commerce &amp; BCA/MCA</span>
+            </div>
+            <div class="hero-highlight-item">
+              <span class="hero-highlight-label">Launch Pricing</span>
+              <span class="hero-highlight-value">100% Free Mentorship (Zero Paid Packages)</span>
+            </div>
+            <div class="hero-highlight-item">
+              <span class="hero-highlight-label">Delivery Model</span>
+              <span class="hero-highlight-value">Hybrid: Online &amp; Scheduled College Visits</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About RAPHEX -->
+    <section id="about" class="section section--surface">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">About RAPHEX</p>
+          <h2 class="section-title">Built for Students Who Want to Build Real Work</h2>
+          <p class="section-lead">
+            Too many students settle for copied templates because they lack structured guidance at the
+            right moment. RAPHEX bridges that gap with honest, discipline-aware mentorship — without
+            charging students a single rupee at launch.
+          </p>
+        </header>
+
+        <div class="card-grid card-grid--3col">
+          <article class="card">
+            <div>
+              <h3 class="card-title">Every Academic Discipline</h3>
+              <p class="card-body">
+                Whether you study Mechanical, Civil, ECE, CSE, AI &amp; DS, Physics, Chemistry,
+                Biology, BBA, MBA, B.Com, BCA, or MCA, guidance adapts to your stream.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3 class="card-title">Mentorship, Not Project Selling</h3>
+              <p class="card-body">
+                RAPHEX is not a commercial project-selling vendor. You learn the methodology,
+                build or validate the work yourself, and defend your final viva with confidence.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3 class="card-title">Completely Free at Launch</h3>
+              <p class="card-body">
+                No registration charges, no hidden mentorship packages, and no payment gateways.
+                All four core launch services are open and free for eligible students.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Our Services (4 Confirmed Free Launch Services) -->
+    <section id="services" class="section">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">Our Launch Services</p>
+          <h2 class="section-title">Four Core Mentorship Tracks — 100% Free</h2>
+          <p class="section-lead">
+            Select the track that matches your current stage. Every service is offered free of
+            charge at launch for college and university students.
+          </p>
+        </header>
+
+        <div id="services-grid" class="hairline-grid hairline-grid--2col" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 4. Explore Projects (2D Academic Discipline × Project Domain) -->
+    <section id="projects" class="section section--surface">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">Explore Projects</p>
+          <h2 class="section-title">Two-Dimensional Project Discovery</h2>
+          <p class="section-lead">
+            Filter example directions by your <strong>Academic Discipline</strong> and
+            <strong>Project Domain</strong>, or explore <strong>Interdisciplinary</strong> ideas that
+            connect multiple departments.
+          </p>
+        </header>
+
+        <div class="filter-bar">
+          <div>
+            <span class="filter-group-label">A. Academic Discipline</span>
+            <div id="filter-discipline-pills" class="pill-row"></div>
+          </div>
+
+          <div class="form-grid" style="align-items: end;">
+            <div>
+              <label for="filter-domain-select" class="filter-group-label">B. Project Domain</label>
+              <select id="filter-domain-select" class="form-control"></select>
+            </div>
+
+            <div>
+              <label class="checkbox-row" style="padding-bottom: 0.55rem;">
+                <input type="checkbox" id="filter-interdisciplinary">
+                <span>Show Interdisciplinary Projects Only</span>
+              </label>
+            </div>
+          </div>
+
+          <p id="projects-count" class="form-hint" style="margin-top: 0;"></p>
+        </div>
+
+        <div id="projects-grid" class="card-grid card-grid--3col"></div>
+      </div>
+    </section>
+
+    <!-- 5. Adaptive 8-Stage Project Development Roadmap -->
+    <section id="roadmap" class="section">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">Project Development Framework</p>
+          <h2 class="section-title">Eight-Stage Adaptive Lifecycle</h2>
+          <p class="section-lead">
+            RAPHEX follows a structured 8-stage progression while adapting tools and deliverables
+            to your field — we never force a software-only workflow on non-software disciplines.
+          </p>
+        </header>
+
+        <div class="filter-bar">
+          <span class="filter-group-label">Preview Discipline Implementation Lens</span>
+          <div id="roadmap-lenses" class="pill-row"></div>
+          <p id="roadmap-lens-focus" class="card-body" style="margin-bottom: 0; color: var(--text-primary);"></p>
+        </div>
+
+        <div id="roadmap-grid" class="hairline-grid hairline-grid--4col"></div>
+      </div>
+    </section>
+
+    <!-- 6. Research Guidance & 7. Hybrid Mentorship Delivery -->
+    <section id="research" class="section section--surface">
+      <div class="container">
+        <div class="card-grid">
+          <article class="card">
+            <div>
+              <p class="eyebrow">Research Paper Guidance</p>
+              <h2 class="section-title" style="font-size: 1.55rem;">From Literature Review to Manuscript</h2>
+              <p class="card-body">
+                Research is not limited to coding benchmarks. We mentor students across engineering,
+                sciences, and management on framing genuine research questions, mapping literature
+                gaps, designing valid experiments or surveys, analyzing data cleanly, and
+                structuring ethical, original papers.
+              </p>
+            </div>
+            <div>
+              <a href="#enquiry" class="btn btn--secondary btn--sm">Request Research Guidance</a>
+            </div>
+          </article>
+
+          <article id="mentorship" class="card">
+            <div>
+              <p class="eyebrow">Hybrid Mentorship Model</p>
+              <h2 class="section-title" style="font-size: 1.55rem;">Online Sessions &amp; Scheduled Campus Visits</h2>
+              <p class="card-body">
+                <strong>Online Delivery:</strong> Remote mentorship, technical discussions, project
+                reviews, research guidance, and online progress meetings.<br><br>
+                <strong>In-Person Delivery:</strong> Scheduled college visits, workshops, and
+                in-person project mentoring sessions when feasible and coordinated in advance.
+              </p>
+            </div>
+            <div>
+              <span class="form-hint" style="margin-top: 0;">
+                Campus visits are scheduled based on feasibility and location coordination.
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Student Enquiry Form -->
+    <section id="enquiry" class="section">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">Student Registration &amp; Enquiry</p>
+          <h2 class="section-title">Start With a Quick Free Enquiry</h2>
+          <p class="section-lead">
+            No account creation or login required. Share your academic stream and goals, and we will
+            follow up with guidance. Providing either your email or mobile number is sufficient.
+          </p>
+        </header>
+
+        <form id="enquiry-form" class="form-panel" novalidate>
+          <!-- Honeypot field for bot filtering -->
+          <div class="sr-only" aria-hidden="true">
+            <label for="field-website-url">Website</label>
+            <input id="field-website-url" name="website_url" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div id="form-status" class="alert" role="alert" tabindex="-1" hidden></div>
+
+          <div class="form-grid" style="margin-top: var(--space-3);">
+            <div>
+              <label for="field-name" class="form-label">Full Name *</label>
+              <input id="field-name" name="fullName" type="text" class="form-control" required maxlength="120" placeholder="Enter your full name" autocomplete="name">
+            </div>
+
+            <div>
+              <label for="field-college" class="form-label">College / University *</label>
+              <input id="field-college" name="college" type="text" class="form-control" required maxlength="180" placeholder="Enter your college or university">
+            </div>
+
+            <div>
+              <label for="field-email" class="form-label">Email Address</label>
+              <input id="field-email" name="email" type="email" class="form-control" maxlength="160" placeholder="you@example.com" autocomplete="email">
+              <span class="form-hint">Provide Email, Mobile Number, or both.</span>
+            </div>
+
+            <div>
+              <label for="field-phone" class="form-label">Mobile / WhatsApp Number</label>
+              <input id="field-phone" name="phone" type="tel" class="form-control" maxlength="24" placeholder="+91 XXXXX XXXXX" autocomplete="tel">
+              <span class="form-hint">10–15 digits if provided.</span>
+            </div>
+
+            <div>
+              <label for="field-discipline" class="form-label">Academic Discipline *</label>
+              <select id="field-discipline" name="discipline" class="form-control" required></select>
+            </div>
+
+            <div>
+              <label for="field-degree" class="form-label">Degree *</label>
+              <input
+                id="field-degree"
+                name="degree"
+                type="text"
+                list="degree-options"
+                class="form-control"
+                required
+                maxlength="80"
+                placeholder="Type or choose (e.g., B.E., B.Sc, BBA, BCA)"
+                autocomplete="off"
+              >
+              <datalist id="degree-options"></datalist>
+            </div>
+
+            <div>
+              <label for="field-department" class="form-label">Department / Branch *</label>
+              <input
+                id="field-department"
+                name="department"
+                type="text"
+                list="department-options"
+                class="form-control"
+                required
+                maxlength="120"
+                placeholder="Type or choose your department / branch"
+                autocomplete="off"
+              >
+              <datalist id="department-options"></datalist>
+            </div>
+
+            <div>
+              <label for="field-year" class="form-label">Current Academic Year *</label>
+              <select id="field-year" name="academicYear" class="form-control" required></select>
+            </div>
+
+            <div>
+              <label for="field-service" class="form-label">Interested RAPHEX Service *</label>
+              <select id="field-service" name="service" class="form-control" required></select>
+            </div>
+
+            <div>
+              <label for="field-domain" class="form-label">Project Domain *</label>
+              <select id="field-domain" name="domain" class="form-control" required></select>
+            </div>
+
+            <div class="form-field--full">
+              <label class="checkbox-row">
+                <input id="field-interdisciplinary" name="interdisciplinary" type="checkbox">
+                <span>This is an interdisciplinary project involving multiple departments.</span>
+              </label>
+            </div>
+
+            <div class="form-field--full">
+              <label for="field-notes" class="form-label">Project Idea or Mentorship Requirements</label>
+              <textarea
+                id="field-notes"
+                name="notes"
+                class="form-control"
+                maxlength="1500"
+                placeholder="Briefly describe your idea, problem statement, research interest, or where you need guidance (optional)."
+              ></textarea>
+              <span id="notes-count" class="form-hint">0 / 1500</span>
+            </div>
+
+            <div class="form-field--full">
+              <label class="checkbox-row">
+                <input id="field-consent" name="consent" type="checkbox" required>
+                <span>
+                  I agree to share this enquiry information with RAPHEX solely for student mentorship
+                  coordination, as described in the <a href="privacy.html">Privacy &amp; Data Notice</a>. *
+                </span>
+              </label>
+            </div>
+
+            <div class="form-field--full">
+              <button id="enquiry-submit" type="submit" class="btn btn--primary">
+                Submit Free Mentorship Enquiry
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Contact & Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand-link" style="margin-bottom: var(--space-3);">
+            <span class="brand-mark" aria-hidden="true">R</span>
+            <span class="brand-wordmark">RAPHEX</span>
+          </a>
+          <p class="card-body" style="max-width: 42ch; margin-bottom: 0;">
+            FROM IDEA TO INNOVATION. Free student project, research, and innovation mentorship
+            across all college and university disciplines.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="eyebrow">Explore</h3>
+          <ul style="list-style: none; display: grid; gap: 0.45rem; font-size: 0.9rem;">
+            <li><a href="#services">Our Services</a></li>
+            <li><a href="#projects">Explore Projects</a></li>
+            <li><a href="#roadmap">Project Roadmap</a></li>
+            <li><a href="#enquiry">Student Enquiry</a></li>
+            <li><a href="privacy.html">Privacy &amp; Data Notice</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="eyebrow">Direct Contact</h3>
+          <div style="display: grid; gap: 0.75rem;">
+            <a id="contact-email-link" class="form-hint" style="margin-top: 0; font-size: 0.92rem;"></a>
+            <a
+              id="contact-whatsapp-link"
+              class="btn btn--secondary btn--sm"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+            >Message on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>RAPHEX &bull; Student Project, Research &amp; Innovation Mentorship</span>
+        <span>All launch mentorship services are free of charge.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Resolution Poster Lightbox Modal -->
+  <div id="poster-modal" class="modal" role="dialog" aria-modal="true" aria-label="Full RAPHEX Poster" aria-hidden="true">
+    <div class="modal-content">
+      <button id="close-poster-modal" type="button" class="btn btn--secondary btn--sm modal-close">
+        Close Poster
+      </button>
+      <img
+        src="assets/raphex-poster.jpg"
+        width="832"
+        height="2000"
+        alt="Full-resolution RAPHEX promotional poster"
+      >
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/enquiry.js"></script>
+</body>
+</html>

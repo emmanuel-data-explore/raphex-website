@@ -1,0 +1,76 @@
+{
+  "stages": [
+    {
+      "index": "01",
+      "title": "Idea Discovery",
+      "summary": "Identify a real-world problem aligned with your academic stream, curiosity, and available timeline."
+    },
+    {
+      "index": "02",
+      "title": "Research & Literature Review",
+      "summary": "Study existing papers, patents, case studies, or industry benchmarks to pinpoint an authentic gap."
+    },
+    {
+      "index": "03",
+      "title": "Feasibility Analysis",
+      "summary": "Evaluate technical, financial, lab/equipment, dataset, and time constraints before committing."
+    },
+    {
+      "index": "04",
+      "title": "Project Planning",
+      "summary": "Break the work into weekly milestones, clear team roles, and measurable validation criteria."
+    },
+    {
+      "index": "05",
+      "title": "Design & Development",
+      "summary": "Execute domain-specific building: code, CAD models, circuits, structural sims, experiments, or field studies."
+    },
+    {
+      "index": "06",
+      "title": "Testing & Validation",
+      "summary": "Measure outcomes against baseline metrics, lab controls, stress tests, or statistical significance."
+    },
+    {
+      "index": "07",
+      "title": "Documentation",
+      "summary": "Draft clean project reports, architecture/methodology diagrams, citations, and optional research papers."
+    },
+    {
+      "index": "08",
+      "title": "Final Presentation & Viva",
+      "summary": "Prepare confident demo walkthroughs, slide decks, and defense answers for faculty and evaluators."
+    }
+  ],
+  "lenses": [
+    {
+      "id": "software-ai",
+      "label": "Software & AI",
+      "focus": "System architecture, clean codebases, dataset hygiene, model evaluation metrics, and reproducible deployment."
+    },
+    {
+      "id": "mechanical",
+      "label": "Mechanical & CAD",
+      "focus": "2D/3D CAD modeling, material selection, FEA/thermal simulation, fabrication tolerances, and physical prototyping."
+    },
+    {
+      "id": "ece-iot",
+      "label": "ECE, EEE & IoT",
+      "focus": "Schematic capture, sensor calibration, microcontroller firmware, power budgeting, and benchtop hardware testing."
+    },
+    {
+      "id": "civil",
+      "label": "Civil & Structural",
+      "focus": "Site/material sampling, structural load analysis, mix design, CAD/BIM drafting, and standard code compliance."
+    },
+    {
+      "id": "management",
+      "label": "Management & Commerce",
+      "focus": "Primary survey design, financial/market datasets, hypothesis testing, business analytics, and actionable strategy."
+    },
+    {
+      "id": "sciences",
+      "label": "Arts & Pure Sciences",
+      "focus": "Controlled lab experimentation, error/uncertainty analysis, mathematical modeling, and peer-reviewed paper framing."
+    }
+  ]
+}

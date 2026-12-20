@@ -1,0 +1,87 @@
+/* ==========================================================================
+   RAPHEX Design Tokens — Extracted directly from original promotional poster
+   ========================================================================== */
+
+:root {
+  /* Backgrounds & Surfaces */
+  --bg-primary: #150C07;
+  --bg-deep: #130A05;
+  --bg-surface: #1A0F09;
+  --bg-elevated: #25170E;
+  --bg-elevated-hover: #2E1D12;
+  --bg-nav: rgba(21, 12, 7, 0.88);
+
+  /* Brand Accents (Brushed Champagne Gold & Warm Amber) */
+  --accent-primary: #D4A879;
+  --accent-primary-light: #F2D1A8;
+  --accent-primary-bright: #FEEAC7;
+  --accent-secondary: #C2956C;
+  --accent-glow: #DEA35D;
+  --accent-tint: rgba(212, 168, 121, 0.12);
+  --accent-tint-strong: rgba(212, 168, 121, 0.22);
+
+  /* Typography Colors (WCAG AA+ against #150C07 / #1E120B) */
+  --text-primary: #F2DEC5;
+  --text-secondary: #DCC7B4;
+  --text-muted: #B0A093;
+  --text-subtle: #9E8A7A;
+  --text-on-accent: #150C07;
+
+  /* Borders & Hairlines */
+  --border-subtle: #29201B;
+  --border-default: #34251E;
+  --border-ring: #463930;
+  --border-accent: rgba(212, 168, 121, 0.42);
+
+  /* Status Colors (Harmonized with warm dark canvas) */
+  --status-success: #74B88A;
+  --status-success-bg: rgba(116, 184, 138, 0.12);
+  --status-error: #E07A68;
+  --status-error-bg: rgba(224, 122, 104, 0.12);
+
+  /* Gradients */
+  --grad-canvas: linear-gradient(180deg, #180D07 0%, #150C07 52%, #130A05 100%);
+  --grad-sunbeam: radial-gradient(
+    ellipse 65% 45% at 10% 0%,
+    rgba(234, 184, 125, 0.12) 0%,
+    rgba(150, 102, 64, 0.04) 45%,
+    transparent 75%
+  );
+  --grad-gold: linear-gradient(135deg, #F2D1A8 0%, #D4A879 55%, #B88655 100%);
+  --grad-hairline: linear-gradient(
+    90deg,
+    transparent 0%,
+    #34251E 18%,
+    rgba(212, 168, 121, 0.55) 50%,
+    #34251E 82%,
+    transparent 100%
+  );
+
+  /* Typography */
+  --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Spacing Scale (8px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  --space-10: 6rem;
+
+  /* Layout & Radii */
+  --container-max: 1200px;
+  --nav-height: 72px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 260ms;
+}

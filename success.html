@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enquiry Submitted — RAPHEX Mentorship</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23150C07'/%3E%3Crect x='2' y='2' width='60' height='60' rx='8' fill='none' stroke='%23D4A879' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='38' fill='%23F2D1A8'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link" aria-label="Back to RAPHEX Home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span class="brand-wordmark">RAPHEX</span>
+      </a>
+      <a href="index.html" class="btn btn--secondary btn--sm">Back to Home</a>
+    </div>
+  </header>
+
+  <main class="section" style="border-top: 0;">
+    <div class="container" style="max-width: 720px;">
+      <div class="form-panel">
+        <p class="eyebrow">Enquiry Confirmed</p>
+        <h1 class="section-title" id="success-heading">Your Mentorship Enquiry Has Been Submitted</h1>
+        <p class="section-lead" id="success-lead" style="margin-bottom: var(--space-4);">
+          Thank you for reaching out to RAPHEX. All launch mentorship tracks are completely free,
+          and our team will review your submission and follow up via your provided contact details.
+        </p>
+
+        <div class="alert alert--success" style="margin-bottom: var(--space-5);">
+          <div><strong>Reference ID:</strong> <span id="ref-id" style="font-family: var(--font-mono);">Recorded</span></div>
+          <div id="service-row" style="margin-top: 0.35rem;" hidden>
+            <strong>Selected Track:</strong> <span id="service-name"></span>
+          </div>
+        </div>
+
+        <h2 class="cell-title" style="margin-bottom: var(--space-2);">Direct Contact Options</h2>
+        <p class="card-body" style="margin-bottom: var(--space-4);">
+          Need to share additional context or connect directly? Use the contact options below:
+        </p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-5);">
+          <a id="success-email-btn" class="btn btn--primary" hidden>Email RAPHEX Team</a>
+          <a
+            id="success-whatsapp-btn"
+            class="btn btn--secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          >Chat on WhatsApp</a>
+          <a href="index.html#projects" class="btn btn--secondary">Explore More Projects</a>
+        </div>
+
+        <p id="pending-contact-note" class="form-hint" hidden>
+          Direct email and WhatsApp links will appear here once configured in js/config.js.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.RAPHEX_CONFIG || {};
+      const raw = sessionStorage.getItem("raphex_last_submission");
+      if (raw) {
+        try {
+          const data = JSON.parse(raw);
+          if (data.referenceId) {
+            document.getElementById("ref-id").textContent = data.referenceId;
+          }
+          if (data.service) {
+            document.getElementById("service-name").textContent = data.service;
+            document.getElementById("service-row").hidden = false;
+          }
+          if (data.duplicate) {
+            document.getElementById("success-heading").textContent =
+              "Your Enquiry Is Already Recorded";
+            document.getElementById("success-lead").textContent =
+              "We already have an active enquiry for this contact and service track. There is no need to resubmit.";
+          }
+        } catch (e) {
+          // Ignore malformed sessionStorage
+        }
+      }
+
+      const emailBtn = document.getElementById("success-email-btn");
+      const waBtn = document.getElementById("success-whatsapp-btn");
+      let hasContact = false;
+
+      if (cfg.contactEmail) {
+        emailBtn.href = "mailto:" + cfg.contactEmail;
+        emailBtn.textContent = "Email: " + cfg.contactEmail;
+        emailBtn.hidden = false;
+        hasContact = true;
+      }
+
+      const digits = String(cfg.whatsappNumber || "").replace(/\D/g, "");
+      if (digits) {
+        const msg = encodeURIComponent(cfg.whatsappDefaultMessage || "");
+        waBtn.href = "https://wa.me/" + digits + "?text=" + msg;
+        waBtn.hidden = false;
+        hasContact = true;
+      }
+
+      if (!hasContact) {
+        document.getElementById("pending-contact-note").hidden = false;
+      }
+    })();
+  </script>
+</body>
+</html>

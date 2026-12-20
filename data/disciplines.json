@@ -1,0 +1,122 @@
+{
+  "services": [
+    {
+      "id": "final-year-project",
+      "index": "01",
+      "title": "Final-Year Project Guidance",
+      "description": "End-to-end technical and academic mentorship from problem framing through validation and viva preparation across all streams.",
+      "badge": "Free at Launch"
+    },
+    {
+      "id": "ai-data-science",
+      "index": "02",
+      "title": "AI & Data Science Mentorship",
+      "description": "Practical guidance on machine learning, analytics, evaluation methodology, and responsible domain applications.",
+      "badge": "Free at Launch"
+    },
+    {
+      "id": "research-paper",
+      "index": "03",
+      "title": "Research Paper Guidance",
+      "description": "Structured support for literature review, research gap identification, experiment design, and manuscript preparation.",
+      "badge": "Free at Launch"
+    },
+    {
+      "id": "idea-discovery",
+      "index": "04",
+      "title": "Project Idea Discovery",
+      "description": "Guided brainstorming and feasibility checks to turn raw curiosity into a realistic, impactful college project.",
+      "badge": "Free at Launch"
+    }
+  ],
+  "disciplines": [
+    {
+      "id": "engineering",
+      "label": "Engineering",
+      "degrees": ["B.E.", "B.Tech", "M.E. / M.Tech", "Other"],
+      "departments": [
+        "Computer Science & Engineering (CSE)",
+        "Information Technology (IT)",
+        "AI & Data Science (AI & DS)",
+        "AI & Machine Learning (AI & ML)",
+        "Electronics & Communication (ECE)",
+        "Electrical & Electronics (EEE)",
+        "Mechanical Engineering",
+        "Civil Engineering",
+        "Biomedical Engineering",
+        "Chemical Engineering",
+        "Mechatronics Engineering",
+        "Automobile Engineering",
+        "Agricultural Engineering",
+        "Other Engineering Branch"
+      ]
+    },
+    {
+      "id": "arts-science",
+      "label": "Arts & Science",
+      "degrees": ["B.Sc", "B.A.", "M.Sc", "Other"],
+      "departments": [
+        "Computer Science",
+        "Mathematics",
+        "Physics",
+        "Chemistry",
+        "Biology / Biotechnology",
+        "Statistics",
+        "Environmental Science",
+        "Other Arts & Science Department"
+      ]
+    },
+    {
+      "id": "management-commerce",
+      "label": "Management & Commerce",
+      "degrees": ["BBA", "B.Com", "MBA", "M.Com", "Other"],
+      "departments": [
+        "Business Administration (BBA / MBA)",
+        "Commerce (B.Com)",
+        "Business Analytics",
+        "Finance & Accounting",
+        "Marketing & Operations",
+        "Supply Chain & Logistics",
+        "Other Management / Commerce Stream"
+      ]
+    },
+    {
+      "id": "computer-applications",
+      "label": "Computer Applications",
+      "degrees": ["BCA", "MCA", "Other"],
+      "departments": [
+        "Bachelor of Computer Applications (BCA)",
+        "Master of Computer Applications (MCA)",
+        "Other Computer Applications Programme"
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Other Disciplines",
+      "degrees": ["Undergraduate Degree", "Postgraduate Degree", "Diploma", "Other"],
+      "departments": [
+        "Specify Your Department / Branch"
+      ]
+    }
+  ],
+  "domains": [
+    "Artificial Intelligence",
+    "Healthcare",
+    "Robotics",
+    "Agriculture",
+    "Internet of Things",
+    "Sustainability",
+    "Business Innovation",
+    "Automation",
+    "Cybersecurity",
+    "Renewable Energy",
+    "Data Analytics",
+    "Other / Interdisciplinary"
+  ],
+  "academicYears": [
+    "Pre-Final Year (Undergraduate)",
+    "Final Year (Undergraduate)",
+    "Other Undergraduate Year",
+    "Postgraduate / Other"
+  ]
+}

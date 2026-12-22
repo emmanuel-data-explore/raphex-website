@@ -1,18 +1,14 @@
 /**
  * RAPHEX Main UI Controller
  * Handles navigation drawer, poster modal, dynamic services,
- * 2D project discovery filters, adaptive roadmap lenses, and contact links.
+ * adaptive roadmap lenses, and contact links.
  */
 (function () {
   "use strict";
 
   const state = {
     disciplinesData: null,
-    projects: [],
     roadmap: null,
-    selectedDiscipline: "all",
-    selectedDomain: "all",
-    interdisciplinaryOnly: false,
     activeLensId: null
   };
 
@@ -141,144 +137,6 @@
     });
   }
 
-  function renderProjectFilters() {
-    const discRow = document.getElementById("filter-discipline-pills");
-    const domainSelect = document.getElementById("filter-domain-select");
-    const interToggle = document.getElementById("filter-interdisciplinary");
-    if (!discRow || !domainSelect || !state.disciplinesData) return;
-
-    discRow.textContent = "";
-    const allPill = el("button", "pill-btn is-active", "All Disciplines");
-    allPill.type = "button";
-    allPill.dataset.discipline = "all";
-    discRow.appendChild(allPill);
-
-    state.disciplinesData.disciplines.forEach((d) => {
-      if (d.id === "other") return;
-      const btn = el("button", "pill-btn", d.label);
-      btn.type = "button";
-      btn.dataset.discipline = d.id;
-      discRow.appendChild(btn);
-    });
-
-    discRow.addEventListener("click", (e) => {
-      const target = e.target.closest("button[data-discipline]");
-      if (!target) return;
-      state.selectedDiscipline = target.dataset.discipline;
-      discRow.querySelectorAll(".pill-btn").forEach((b) => {
-        b.classList.toggle("is-active", b === target);
-      });
-      renderProjects();
-    });
-
-    domainSelect.textContent = "";
-    const allOpt = el("option", "", "All Project Domains");
-    allOpt.value = "all";
-    domainSelect.appendChild(allOpt);
-
-    state.disciplinesData.domains.forEach((dom) => {
-      const opt = el("option", "", dom);
-      opt.value = dom;
-      domainSelect.appendChild(opt);
-    });
-
-    domainSelect.addEventListener("change", () => {
-      state.selectedDomain = domainSelect.value;
-      renderProjects();
-    });
-
-    if (interToggle) {
-      interToggle.addEventListener("change", () => {
-        state.interdisciplinaryOnly = interToggle.checked;
-        renderProjects();
-      });
-    }
-  }
-
-  function renderProjects() {
-    const grid = document.getElementById("projects-grid");
-    const countEl = document.getElementById("projects-count");
-    if (!grid) return;
-    grid.textContent = "";
-
-    const filtered = state.projects.filter((p) => {
-      if (state.selectedDiscipline !== "all" && p.discipline !== state.selectedDiscipline) return false;
-      if (state.selectedDomain !== "all" && p.domain !== state.selectedDomain) return false;
-      if (state.interdisciplinaryOnly && !p.interdisciplinary) return false;
-      return true;
-    });
-
-    if (countEl) {
-      countEl.textContent = `Showing ${filtered.length} of ${state.projects.length} curated directions`;
-    }
-
-    if (filtered.length === 0) {
-      const empty = el("div", "card");
-      empty.style.gridColumn = "1 / -1";
-      const h = el("h3", "card-title", "No exact match in the starter catalog");
-      const p = el(
-        "p",
-        "card-body",
-        "RAPHEX mentors custom ideas across every stream. Submit a quick enquiry with your discipline and domain to explore a tailored topic."
-      );
-      const btn = el("button", "btn btn--primary btn--sm", "Request Custom Idea Guidance");
-      btn.type = "button";
-      btn.addEventListener("click", () => {
-        prefillEnquiry({
-          discipline: state.selectedDiscipline !== "all" ? state.selectedDiscipline : "",
-          domain: state.selectedDomain !== "all" ? state.selectedDomain : "",
-          service: "Project Idea Discovery"
-        });
-      });
-      empty.append(h, p, btn);
-      grid.appendChild(empty);
-      return;
-    }
-
-    filtered.forEach((proj) => {
-      const card = el("article", "card");
-
-      const top = el("div");
-      const meta = el("div", "card-meta");
-      meta.appendChild(el("span", "tag", proj.disciplineLabel));
-      meta.appendChild(el("span", "tag tag--muted", proj.domain));
-      if (proj.interdisciplinary) {
-        meta.appendChild(el("span", "tag", "Interdisciplinary"));
-      }
-
-      const title = el("h3", "card-title", proj.title);
-      const body = el("p", "card-body", proj.summary);
-      top.append(meta, title, body);
-
-      const bottom = el("div");
-      bottom.style.display = "flex";
-      bottom.style.flexWrap = "wrap";
-      bottom.style.alignItems = "center";
-      bottom.style.justifyContent = "space-between";
-      bottom.style.gap = "0.75rem";
-      bottom.style.paddingTop = "0.75rem";
-      bottom.style.borderTop = "1px solid var(--border-subtle)";
-
-      const deliv = el("span", "form-hint", proj.deliverableType);
-      deliv.style.marginTop = "0";
-
-      const btn = el("button", "btn btn--secondary btn--sm", "Discuss This Direction");
-      btn.type = "button";
-      btn.addEventListener("click", () => {
-        prefillEnquiry({
-          discipline: proj.discipline,
-          domain: proj.domain,
-          service: "Project Idea Discovery",
-          notes: `Interested in exploring: ${proj.title}`
-        });
-      });
-
-      bottom.append(deliv, btn);
-      card.append(top, bottom);
-      grid.appendChild(card);
-    });
-  }
-
   function renderRoadmap(roadmap) {
     const lensesRow = document.getElementById("roadmap-lenses");
     const lensFocusEl = document.getElementById("roadmap-lens-focus");
@@ -389,21 +247,17 @@
     populateContactConfig();
 
     try {
-      const [discRes, projRes, roadRes] = await Promise.all([
+      const [discRes, roadRes] = await Promise.all([
         fetch("data/disciplines.json"),
-        fetch("data/projects.json"),
         fetch("data/roadmap.json")
       ]);
-      if (!discRes.ok || !projRes.ok || !roadRes.ok) {
+      if (!discRes.ok || !roadRes.ok) {
         throw new Error("Failed to load RAPHEX catalog data.");
       }
       state.disciplinesData = await discRes.json();
-      state.projects = await projRes.json();
       state.roadmap = await roadRes.json();
 
       renderServices(state.disciplinesData.services);
-      renderProjectFilters();
-      renderProjects();
       renderRoadmap(state.roadmap);
 
       if (typeof window.initRaphexEnquiry === "function") {

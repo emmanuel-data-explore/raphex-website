@@ -6,9 +6,10 @@
  * 24-hour duplicate detection. Sends Gmail alerts when FOUNDER_EMAIL is set.
  *
  * Script Properties (Project Settings -> Script Properties):
- *   SPREADSHEET_ID : Required. Google Sheet ID (or full URL).
- *   SHEET_NAME     : Optional. Defaults to "Registrations".
- *   FOUNDER_EMAIL  : Optional. Email address for instant new-registration alerts.
+ *   SPREADSHEET_ID   : Required. Google Sheet ID (or full URL).
+ *   SHEET_NAME       : Optional. Defaults to "Registrations".
+ *   FOUNDER_EMAIL    : Optional. Founder email (or comma-separated list) for alerts.
+ *   CO_FOUNDER_EMAIL : Optional. Co-founder email for registration alerts.
  */
 
 const HEADERS = [
@@ -137,11 +138,19 @@ function doPost(e) {
 
     sheet.appendRow(row);
 
-    // Founder Gmail notification (when FOUNDER_EMAIL is configured in Script Properties)
-    const founderEmail = (props.getProperty("FOUNDER_EMAIL") || "").trim();
-    if (founderEmail) {
+    // Founder & Co-Founder Gmail notification (when configured in Script Properties)
+    const recipients = [
+      props.getProperty("FOUNDER_EMAIL") || "",
+      props.getProperty("CO_FOUNDER_EMAIL") || ""
+    ]
+      .join(",")
+      .split(",")
+      .map((s) => s.trim())
+      .filter((s, idx, arr) => s && arr.indexOf(s) === idx);
+
+    if (recipients.length > 0) {
       try {
-        sendFounderAlert(founderEmail, {
+        sendFounderAlert(recipients.join(","), {
           referenceId,
           timestampIst,
           fullName,

@@ -7,5 +7,6 @@
    - `SPREADSHEET_ID`: `<your Spreadsheet ID>`
    - `SHEET_NAME`: `Registrations` *(optional; defaults to `Registrations`)*
    - `FOUNDER_EMAIL`: `em24082007@gmail.com` *(required for Gmail notifications)*
+   - `CO_FOUNDER_EMAIL`: `<co-founder email>` *(optional; also receives Gmail notifications)*
 4. Click **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**.
    *(Keeps your existing `/exec` URL unchanged.)*

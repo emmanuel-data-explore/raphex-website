@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Enquiry Submitted — RAPHEX Mentorship</title>
+  <title>Registration Complete — RAPHEX Final-Year Projects</title>
+  <meta
+    name="description"
+    content="Your free registration with RAPHEX is complete. Connect with us on WhatsApp or email to discuss your final-year project requirements."
+  >
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Registration Complete — RAPHEX">
+  <meta property="og:description" content="Free registration confirmed. Discuss your final-year project requirements with RAPHEX.">
+  <meta property="og:image" content="https://raphex-website.vercel.app/assets/raphex-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -28,35 +37,33 @@
   <main class="section" style="border-top: 0;">
     <div class="container" style="max-width: 720px;">
       <div class="form-panel">
-        <p class="eyebrow">Enquiry Confirmed</p>
-        <h1 class="section-title" id="success-heading">Your Mentorship Enquiry Has Been Submitted</h1>
+        <p class="eyebrow">Registration Successful</p>
+        <h1 class="section-title" id="success-heading">Thank You! Your Free Registration Is Complete</h1>
         <p class="section-lead" id="success-lead" style="margin-bottom: var(--space-4);">
-          Thank you for reaching out to RAPHEX. All launch mentorship tracks are completely free,
-          and our team will review your submission and follow up via your provided contact details.
+          We have received your details. The RAPHEX team will contact you on your mobile number or
+          WhatsApp to understand your project requirements and share exact pricing (project
+          development starts at &#8377;299).
         </p>
 
         <div class="alert alert--success" style="margin-bottom: var(--space-5);">
           <div><strong>Reference ID:</strong> <span id="ref-id" style="font-family: var(--font-mono);">Recorded</span></div>
-          <div id="service-row" style="margin-top: 0.35rem;" hidden>
-            <strong>Selected Track:</strong> <span id="service-name"></span>
-          </div>
         </div>
 
-        <h2 class="cell-title" style="margin-bottom: var(--space-2);">Direct Contact Options</h2>
+        <h2 class="cell-title" style="margin-bottom: var(--space-2);">Need a Faster Reply? Contact Us Directly</h2>
         <p class="card-body" style="margin-bottom: var(--space-4);">
-          Need to share additional context or connect directly? Use the contact options below:
+          Message us on WhatsApp or send an email anytime with your Reference ID:
         </p>
 
         <div style="display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-5);">
-          <a id="success-email-btn" class="btn btn--primary" hidden>Email RAPHEX Team</a>
           <a
             id="success-whatsapp-btn"
-            class="btn btn--secondary"
+            class="btn btn--primary"
             target="_blank"
             rel="noopener noreferrer"
             hidden
           >Chat on WhatsApp</a>
-          <a href="index.html#services" class="btn btn--secondary">Explore Free Services</a>
+          <a id="success-email-btn" class="btn btn--secondary" hidden>Email RAPHEX Team</a>
+          <a href="index.html#services" class="btn btn--secondary">View Project Services</a>
         </div>
 
         <p id="pending-contact-note" class="form-hint" hidden>
@@ -71,21 +78,19 @@
     (function () {
       const cfg = window.RAPHEX_CONFIG || {};
       const raw = sessionStorage.getItem("raphex_last_submission");
+      let refText = "";
       if (raw) {
         try {
           const data = JSON.parse(raw);
           if (data.referenceId) {
+            refText = data.referenceId;
             document.getElementById("ref-id").textContent = data.referenceId;
-          }
-          if (data.service) {
-            document.getElementById("service-name").textContent = data.service;
-            document.getElementById("service-row").hidden = false;
           }
           if (data.duplicate) {
             document.getElementById("success-heading").textContent =
-              "Your Enquiry Is Already Recorded";
+              "You Are Already Registered";
             document.getElementById("success-lead").textContent =
-              "We already have an active enquiry for this contact and service track. There is no need to resubmit.";
+              "We already have your recent registration on file. You can message us directly on WhatsApp below to discuss your project requirements.";
           }
         } catch (e) {
           // Ignore malformed sessionStorage
@@ -105,8 +110,9 @@
 
       const digits = String(cfg.whatsappNumber || "").replace(/\D/g, "");
       if (digits) {
-        const msg = encodeURIComponent(cfg.whatsappDefaultMessage || "");
-        waBtn.href = "https://wa.me/" + digits + "?text=" + msg;
+        const baseMsg = cfg.whatsappDefaultMessage || "Hello RAPHEX Team, I registered for a final-year project.";
+        const fullMsg = refText ? `${baseMsg} (Ref: ${refText})` : baseMsg;
+        waBtn.href = "https://wa.me/" + digits + "?text=" + encodeURIComponent(fullMsg);
         waBtn.hidden = false;
         hasContact = true;
       }

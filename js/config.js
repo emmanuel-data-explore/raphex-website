@@ -10,5 +10,5 @@ window.RAPHEX_CONFIG = {
   contactEmail: "em24082007@gmail.com",
   whatsappNumber: "916380225322",
   whatsappDefaultMessage:
-    "Hello RAPHEX Team, I submitted a mentorship enquiry and would like to connect."
+    "Hello RAPHEX Team, I would like to enquire about building my final-year project."
 };

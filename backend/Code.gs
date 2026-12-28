@@ -1,31 +1,25 @@
 /**
- * RAPHEX Student Enquiry Backend — Google Apps Script Web App
- * ----------------------------------------------------------
- * Stores student enquiries in Google Sheets with server-side validation,
- * formula-injection sanitization, honeypot filtering, and duplicate detection.
- * Optionally sends founder Gmail alerts when FOUNDER_EMAIL is configured.
+ * RAPHEX Student Registration Backend — Google Apps Script Web App
+ * ----------------------------------------------------------------
+ * Stores free student registrations in Google Sheets with server-side
+ * validation, formula-injection sanitization, honeypot filtering, and
+ * 24-hour duplicate detection. Sends Gmail alerts when FOUNDER_EMAIL is set.
  *
- * Configuration (stored securely in Project Settings -> Script Properties):
- *   SPREADSHEET_ID : Required. The ID from your Google Sheet URL.
- *   SHEET_NAME     : Optional. Defaults to "Enquiries".
- *   FOUNDER_EMAIL  : Optional. If set, sends an email alert on new enquiries.
+ * Script Properties (Project Settings -> Script Properties):
+ *   SPREADSHEET_ID : Required. Google Sheet ID (or full URL).
+ *   SHEET_NAME     : Optional. Defaults to "Registrations".
+ *   FOUNDER_EMAIL  : Optional. Email address for instant new-registration alerts.
  */
 
 const HEADERS = [
   "Reference_ID",
   "Timestamp_IST",
-  "Full_Name",
-  "Email",
+  "Student_Name",
   "Mobile",
   "College",
-  "Degree",
-  "Discipline",
+  "Current_Year",
   "Department",
-  "Academic_Year",
-  "Service",
-  "Domain",
-  "Interdisciplinary",
-  "Idea_Notes",
+  "Project_Notes",
   "Status",
   "Source_Page"
 ];
@@ -33,7 +27,7 @@ const HEADERS = [
 function doGet() {
   return jsonResponse({
     ok: true,
-    service: "RAPHEX Student Enquiry API",
+    service: "RAPHEX Student Registration API",
     timestamp: formatIstNow()
   });
 }
@@ -64,35 +58,29 @@ function doPost(e) {
     }
 
     const fullName = cleanText(data.fullName, 120);
-    const email = cleanText(data.email, 160).toLowerCase();
     const phone = cleanText(data.phone, 24);
     const college = cleanText(data.college, 180);
-    const degree = cleanText(data.degree, 80);
-    const discipline = cleanText(data.discipline, 80);
-    const department = cleanText(data.department, 120);
     const academicYear = cleanText(data.academicYear, 80);
-    const service = cleanText(data.service, 100);
-    const domain = cleanText(data.domain, 100);
-    const interdisciplinary = cleanText(data.interdisciplinary, 10) === "Yes" ? "Yes" : "No";
-    const notes = cleanText(data.notes, 1500);
+    const department = cleanText(data.department, 120);
+    const notes = cleanText(data.notes, 1000);
     const sourcePage = cleanText(data.sourcePage, 120) || "/";
 
     // Server-side validation
     if (fullName.length < 2) {
-      return jsonResponse({ ok: false, error: "Full name is required." });
-    }
-    if (!email && !phone) {
-      return jsonResponse({ ok: false, error: "Provide at least an email address or mobile number." });
-    }
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      return jsonResponse({ ok: false, error: "Invalid email address format." });
+      return jsonResponse({ ok: false, error: "Student name is required." });
     }
     const phoneDigits = phone.replace(/\D/g, "");
-    if (phone && (phoneDigits.length < 10 || phoneDigits.length > 15)) {
-      return jsonResponse({ ok: false, error: "Invalid mobile number format." });
+    if (!phone || phoneDigits.length < 10 || phoneDigits.length > 15) {
+      return jsonResponse({ ok: false, error: "Please enter a valid 10–15 digit mobile number." });
     }
-    if (college.length < 2 || !degree || !discipline || !department || !academicYear || !service || !domain) {
-      return jsonResponse({ ok: false, error: "Missing required academic or service details." });
+    if (college.length < 2) {
+      return jsonResponse({ ok: false, error: "College name is required." });
+    }
+    if (!academicYear) {
+      return jsonResponse({ ok: false, error: "Current year is required." });
+    }
+    if (department.length < 2) {
+      return jsonResponse({ ok: false, error: "Department is required." });
     }
 
     const props = PropertiesService.getScriptProperties();
@@ -109,7 +97,7 @@ function doPost(e) {
       return jsonResponse({ ok: false, error: "Server configuration incomplete (SPREADSHEET_ID not set)." });
     }
 
-    const sheetName = props.getProperty("SHEET_NAME") || "Enquiries";
+    const sheetName = props.getProperty("SHEET_NAME") || "Registrations";
     let sheet = ss.getSheetByName(sheetName);
     if (!sheet) {
       sheet = ss.insertSheet(sheetName);
@@ -121,8 +109,8 @@ function doPost(e) {
       sheet.setFrozenRows(1);
     }
 
-    // Duplicate check (matching contact + service with Status = New within 24 hours)
-    const duplicateRef = findRecentDuplicate(sheet, email, phoneDigits, service);
+    // Duplicate check (matching mobile digits with Status = New within 24 hours)
+    const duplicateRef = findRecentDuplicate(sheet, phoneDigits);
     if (duplicateRef) {
       return jsonResponse({
         ok: true,
@@ -138,16 +126,10 @@ function doPost(e) {
       referenceId,
       timestampIst,
       sanitizeCell(fullName),
-      sanitizeCell(email),
       sanitizeCell(phone),
       sanitizeCell(college),
-      sanitizeCell(degree),
-      sanitizeCell(discipline),
-      sanitizeCell(department),
       sanitizeCell(academicYear),
-      sanitizeCell(service),
-      sanitizeCell(domain),
-      interdisciplinary,
+      sanitizeCell(department),
       sanitizeCell(notes),
       "New",
       sanitizeCell(sourcePage)
@@ -155,7 +137,7 @@ function doPost(e) {
 
     sheet.appendRow(row);
 
-    // Optional founder notification (only if FOUNDER_EMAIL is configured in Script Properties)
+    // Founder Gmail notification (when FOUNDER_EMAIL is configured in Script Properties)
     const founderEmail = (props.getProperty("FOUNDER_EMAIL") || "").trim();
     if (founderEmail) {
       try {
@@ -163,20 +145,14 @@ function doPost(e) {
           referenceId,
           timestampIst,
           fullName,
-          email,
           phone,
           college,
-          degree,
-          discipline,
-          department,
           academicYear,
-          service,
-          domain,
-          interdisciplinary,
+          department,
           notes
         });
       } catch (mailErr) {
-        // Enquiry is already saved to Google Sheets; do not fail the student submission
+        // Registration is already saved to Google Sheets; do not fail student submission
       }
     }
 
@@ -188,14 +164,14 @@ function doPost(e) {
   } catch (err) {
     return jsonResponse({
       ok: false,
-      error: "Server error: " + (err && err.message ? err.message : "Unable to save enquiry.")
+      error: "Server error: " + (err && err.message ? err.message : "Unable to save registration.")
     });
   } finally {
     lock.releaseLock();
   }
 }
 
-function findRecentDuplicate(sheet, email, phoneDigits, service) {
+function findRecentDuplicate(sheet, phoneDigits) {
   const lastRow = sheet.getLastRow();
   if (lastRow <= 1) return null;
 
@@ -207,18 +183,11 @@ function findRecentDuplicate(sheet, email, phoneDigits, service) {
   for (let i = values.length - 1; i >= 0; i--) {
     const r = values[i];
     const rowRef = String(r[0] || "");
-    const rowEmail = String(r[3] || "").replace(/^'/, "").trim().toLowerCase();
-    const rowPhoneDigits = String(r[4] || "").replace(/\D/g, "");
-    const rowService = String(r[10] || "").replace(/^'/, "").trim();
-    const rowStatus = String(r[14] || "").trim();
+    const rowPhoneDigits = String(r[3] || "").replace(/\D/g, "");
+    const rowStatus = String(r[8] || "").trim();
 
-    if (rowStatus !== "New" || rowService !== service) continue;
-
-    const contactMatch =
-      (email && rowEmail && email === rowEmail) ||
-      (phoneDigits && rowPhoneDigits && phoneDigits === rowPhoneDigits);
-
-    if (contactMatch) {
+    if (rowStatus !== "New") continue;
+    if (phoneDigits && rowPhoneDigits && phoneDigits === rowPhoneDigits) {
       const parsedDate = parseIstTimestamp(String(r[1] || ""));
       if (!parsedDate || parsedDate.getTime() >= cutoffMs) {
         return rowRef || "RAPHEX-EXISTING";
@@ -229,36 +198,30 @@ function findRecentDuplicate(sheet, email, phoneDigits, service) {
 }
 
 function sendFounderAlert(founderEmail, info) {
-  const subject = `[RAPHEX Enquiry] ${info.service} — ${info.fullName} (${info.referenceId})`;
+  const subject = `[RAPHEX Registration] ${info.fullName} — ${info.department} (${info.referenceId})`;
   const plain =
-    `New RAPHEX Student Enquiry\n` +
+    `New RAPHEX Student Registration\n` +
     `Reference ID: ${info.referenceId}\n` +
     `Submitted (IST): ${info.timestampIst}\n` +
-    `Name: ${info.fullName}\n` +
-    `Email: ${info.email || "-"}\n` +
-    `Mobile: ${info.phone || "-"}\n` +
+    `Student Name: ${info.fullName}\n` +
+    `Mobile: ${info.phone}\n` +
     `College: ${info.college}\n` +
-    `Discipline: ${info.discipline} | ${info.degree} | ${info.department}\n` +
-    `Year: ${info.academicYear}\n` +
-    `Service: ${info.service}\n` +
-    `Domain: ${info.domain} (Interdisciplinary: ${info.interdisciplinary})\n` +
-    `Notes:\n${info.notes || "-"}\n`;
+    `Current Year: ${info.academicYear}\n` +
+    `Department: ${info.department}\n` +
+    `Project Idea / Requirements:\n${info.notes || "(Left blank — needs idea help)"}\n`;
 
   const html =
     `<div style="font-family:Arial,sans-serif;max-width:600px;color:#1f2937;">` +
-    `<h2 style="margin:0 0 12px;color:#150C07;">New RAPHEX Student Enquiry</h2>` +
+    `<h2 style="margin:0 0 12px;color:#150C07;">New RAPHEX Student Registration</h2>` +
     `<p style="margin:0 0 12px;"><strong>Reference ID:</strong> ${escapeHtml(info.referenceId)}<br>` +
     `<strong>Submitted (IST):</strong> ${escapeHtml(info.timestampIst)}</p>` +
     `<table style="border-collapse:collapse;width:100%;font-size:14px;">` +
-    rowHtml("Full Name", info.fullName) +
-    rowHtml("Email", info.email || "—") +
-    rowHtml("Mobile", info.phone || "—") +
+    rowHtml("Student Name", info.fullName) +
+    rowHtml("Mobile", info.phone) +
     rowHtml("College", info.college) +
-    rowHtml("Academic Stream", `${info.discipline} — ${info.degree} (${info.department})`) +
-    rowHtml("Academic Year", info.academicYear) +
-    rowHtml("Service Track", info.service) +
-    rowHtml("Project Domain", `${info.domain} (Interdisciplinary: ${info.interdisciplinary})`) +
-    rowHtml("Idea / Notes", info.notes || "—") +
+    rowHtml("Current Year", info.academicYear) +
+    rowHtml("Department", info.department) +
+    rowHtml("Project Idea / Notes", info.notes || "(Left blank — needs idea help)") +
     `</table></div>`;
 
   MailApp.sendEmail({

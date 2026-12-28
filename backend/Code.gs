@@ -141,34 +141,42 @@ function doPost(e) {
     // Founder & Co-Founder Gmail notification (when configured in Script Properties)
     const recipients = [
       props.getProperty("FOUNDER_EMAIL") || "",
-      props.getProperty("CO_FOUNDER_EMAIL") || ""
+      props.getProperty("CO_FOUNDER_EMAIL") || "",
+      props.getProperty("COFOUNDER_EMAIL") || ""
     ]
       .join(",")
       .split(",")
       .map((s) => s.trim())
       .filter((s, idx, arr) => s && arr.indexOf(s) === idx);
 
+    let mailSentCount = 0;
+    let mailError = "";
     if (recipients.length > 0) {
-      try {
-        sendFounderAlert(recipients.join(","), {
-          referenceId,
-          timestampIst,
-          fullName,
-          phone,
-          college,
-          academicYear,
-          department,
-          notes
-        });
-      } catch (mailErr) {
-        // Registration is already saved to Google Sheets; do not fail student submission
-      }
+      recipients.forEach((recipient) => {
+        try {
+          sendFounderAlert(recipient, {
+            referenceId,
+            timestampIst,
+            fullName,
+            phone,
+            college,
+            academicYear,
+            department,
+            notes
+          });
+          mailSentCount += 1;
+        } catch (mailErr) {
+          mailError = mailErr && mailErr.message ? mailErr.message : "Email send failed";
+        }
+      });
     }
 
     return jsonResponse({
       ok: true,
       duplicate: false,
-      referenceId: referenceId
+      referenceId: referenceId,
+      mailSentCount: mailSentCount,
+      mailError: mailError || undefined
     });
   } catch (err) {
     return jsonResponse({
@@ -291,4 +299,36 @@ function jsonResponse(obj) {
   return ContentService
     .createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+/**
+ * Run this once inside the Apps Script editor (Select "testEmailSetup" -> Run)
+ * to authorize MailApp permissions and verify Founder + Co-Founder alerts.
+ */
+function testEmailSetup() {
+  const props = PropertiesService.getScriptProperties();
+  const recipients = [
+    props.getProperty("FOUNDER_EMAIL") || "",
+    props.getProperty("CO_FOUNDER_EMAIL") || "",
+    props.getProperty("COFOUNDER_EMAIL") || ""
+  ]
+    .join(",")
+    .split(",")
+    .map((s) => s.trim())
+    .filter((s, idx, arr) => s && arr.indexOf(s) === idx);
+
+  Logger.log("Configured recipients count: " + recipients.length);
+  recipients.forEach((recipient) => {
+    sendFounderAlert(recipient, {
+      referenceId: "RAPHEX-TEST-EMAIL",
+      timestampIst: formatIstNow(),
+      fullName: "Test Student",
+      phone: "9000000000",
+      college: "Test College",
+      academicYear: "Final Year",
+      department: "CSE",
+      notes: "Test email notification check"
+    });
+    Logger.log("Sent test email to: " + recipient);
+  });
 }
